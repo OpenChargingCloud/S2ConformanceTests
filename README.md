@@ -45,7 +45,8 @@ gets exactly one `ReceptionStatus`.
 |-----------|---------|
 | [`libs/WWCP_S2`](https://github.com/OpenChargingCloud/WWCP_S2) | **The stack under test**: S2 JSON messages, S2 Connect pairing, session initiation and the WebSocket transport in C#. Its `WWCP_S2Tests` project provides the schema validator and the `[S2C]` traceability attribute, and runs in the CI here as well. |
 | [`libs/Styx`](https://github.com/Vanaheimr/Styx), [`libs/Hermod`](https://github.com/Vanaheimr/Hermod) | Foundations of the stack: helpers, networking (HTTP, WebSockets, TLS, PKI). WWCP S2 references them as sibling directories, which is why they have to be checked out. |
-| [`libs/s2-python`](https://github.com/flexiblepower/s2-python) | Reference implementation #1 (v0.11.2): pydantic models and `S2AsyncConnection` over WebSockets in plain mode with the `Handshake` exchange. Installed into a virtual environment by the tests. |
+| [`libs/MetrologicalCBOR.NET`](https://github.com/Vanaheimr/MetrologicalCBOR.NET) | SI units and metrological CBOR. Styx references it as a sibling directory; WWCP S2 does not use it itself. |
+| [`libs/s2-python`](https://github.com/flexiblepower/s2-python) | Reference implementation #1 (v0.12.0): pydantic models and `S2AsyncConnection` over WebSockets in plain mode with the `Handshake` exchange. Installed into a virtual environment by the tests. |
 | [`libs/s2-rust`](https://github.com/flexiblepower/s2-rust) | Reference implementation #2: the message layer (`s2energy-messaging`, generated from its own JSON schema) and S2 Connect pairing, session initiation and communication (`s2energy-connection`). Wrapped by the driver binaries. |
 | [`libs/s2auth`](https://github.com/flexiblepower/s2auth) | Reference implementation #3 (v0.1.2): S2 Connect pairing and session initiation in Python (client library, FastAPI reference server), the HTTP part only. Installed into its own virtual environment by the tests. |
 | [`libs/resflex-open-s2-hems-connector`](https://github.com/ElaadNL/resflex-open-s2-hems-connector) | The open reference implementation of a CEM of the ElaadNL Residential Flexibility initiative (`c12c857`, the initial public release, no tag yet): `s2_cem_lib`, a Python library with its own S2 Connect pairing, session initiation and long polling on aiohttp, the S2 messages from s2-python, and PEBC as its only control type. Imported from the submodule by the driver; its dependencies live in a virtual environment of their own. |
@@ -79,7 +80,7 @@ value is accepted by the WWCP S2 type of that name.
 
 ## Findings
 
-[FINDINGS.md](FINDINGS.md) lists what the tests found in s2-python 0.10.0 to 0.11.2, s2-rust, s2auth
+[FINDINGS.md](FINDINGS.md) lists what the tests found in s2-python 0.10.0 to 0.12.0, s2-rust, s2auth
 0.1.0 to 0.1.2, the ElaadNL CEM library, the S2 documentation and Hermod, with the test that reproduces each finding, the place
 upstream and the consequence for WWCP S2. State on 2026-11-19: 135 tests, 110 passed,
 25 known issues, 0 failed. Known issues are pinned in their tests with
@@ -154,7 +155,7 @@ s2-rust message layer, s2auth and resflex are the gate there). Both legs also ru
 against the submodule pins. `nightly.yml` repeats the pinned suite every night, for the
 timing races two implementations over loopback can produce and for the toolchains that move
 without a push (Rust stable, Python and .NET SDK patches). `upstream-drift.yml` moves the
-submodules to their upstream default branches first — WWCP S2, Hermod and Styx in one job,
+submodules to their upstream default branches first — WWCP S2, Hermod, Styx and MetrologicalCBOR.NET in one job,
 s2-python, s2-rust, s2auth and resflex in a second, the normative material (s2-json, s2-connect,
 s2-documentation) in a third — so that a change upstream, including a known issue that stops
 reproducing or a schema that moved, is reported the night it lands rather than at the next

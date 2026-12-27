@@ -8,13 +8,13 @@ issues" kind is marked in its test with `Interop.KnownIssue(...)`: the test ends
 (the test adapter shows it as skipped) while the issue exists and fails once the upstream
 behaviour changes, so that the marker gets removed and the fix recorded here.
 
-State on 2026-11-25: WWCP S2 `2667601` (.NET 11), Hermod `67cf52e`, Styx `cbc88e1`, s2-python
-v0.11.2 (`42b99a9`), s2-rust `afedaa4` (2026-09, after 0.3.0), s2auth v0.1.2 (`d6cb440`),
+State on 2026-12-27: WWCP S2 `76cfa83` (.NET 11), Hermod `48b0e6c`, Styx `60fc221`, s2-python
+v0.12.0 (`9848e38`), s2-rust `afedaa4` (2026-09, after 0.3.0), s2auth v0.1.2 (`d6cb440`),
 resflex-open-s2-hems-connector `c12c857` (the initial public release), s2-json `02772ed`
 (v1.0.0 plus the ControlType description erratum of s2-json#32), s2-connect v1.0
 (`d434762`), s2-documentation `c5d17e4`. 135 tests: 110 passed, 25 known issues, 0 failed —
 on Windows 11 with the S2 Connect drivers of s2-rust inside WSL. Every s2-python finding
-below was found in 0.10.0 and is still present in 0.11.2. Linux (Debian 13, everything
+below was found in 0.10.0 and is still present in 0.12.0. Linux (Debian 13, everything
 native) has passed since Hermod `3d92759` (H1, H2 below) and is gated by ci.yml.
 
 ## The specification texts the tests hold the implementations to
@@ -51,7 +51,7 @@ native) has passed since Hermod `3d92759` (H1, H2 below) and is gated by ci.yml.
 WWCP S2 follows both; the deviations below are on the side of the reference implementations,
 except where marked as a consequence for WWCP S2.
 
-## s2-python 0.10.0 and 0.11.1
+## s2-python 0.10.0 to 0.12.0
 
 ### Known issues
 
@@ -84,8 +84,12 @@ part of the system description; s2-rust shows the same shape (R6).
   `RejectNaiveTimestamps`); the tests confirm that both reject the same inputs.
 * The announced protocol version is `0.0.2-beta` (`s2python/version.py`); WWCP S2 treats it as a
   legacy alias of the v1.0.0 message set and selects it (PLAN.md D10).
-* Python 3.14 is not supported (`requires-python = ">=3.9, < 3.14"`); the harness creates its
-  venv from the newest 3.9–3.13 interpreter it finds.
+* Since 0.12.0 a `ReceptionStatus` that nobody awaits — unsolicited, late or a duplicate — is
+  dropped silently (`ReceptionStatusAwaiter.expect`); before, a duplicate ended the connection.
+  s2-python therefore no longer notices a peer that answers twice. The driver counts the statuses
+  per message itself, so that "exactly one `ReceptionStatus`" stays tested from its side.
+* It supports Python 3.11 to 3.15 (`requires-python = ">=3.11, < 3.16"`); the harness creates its
+  venv from the newest 3.11–3.14 interpreter it finds.
 
 ### Confirmed to work
 

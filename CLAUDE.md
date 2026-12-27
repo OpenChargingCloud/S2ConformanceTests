@@ -19,7 +19,7 @@ does not have to.
   that the marker gets removed and the fix recorded there.
 - **The stack under test:** `libs/WWCP_S2/` — its own README, PLAN.md and `docs/` document
   the protocol and the design. It references Styx and Hermod as sibling directories, hence
-  `libs/Styx` and `libs/Hermod`.
+  `libs/Styx` and `libs/Hermod`; Styx in turn references `libs/MetrologicalCBOR.NET`.
 - **The drivers:** `tools/s2-python-harness/*.py`, `tools/s2auth-harness/*.py`,
   `tools/resflex-harness/*.py` and the cargo crate `tools/s2-rust-harness/`. Child processes speaking JSON lines on stdin/stdout,
   scripted by the tests through `ExternalProcess`; every message that crosses the wire on the

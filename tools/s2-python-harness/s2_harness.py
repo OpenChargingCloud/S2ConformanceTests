@@ -7,8 +7,9 @@ that crosses the wire:
 * every received message and connection event (``received`` / ``connection_event``),
 * every sent message (``sent``), including the ReceptionStatus messages s2-python generates,
 * every ReceptionStatus received for an own message (``reception_status_received``), also the
-  ones nobody awaits, and a ``reception_status_duplicate`` event when s2-python's awaiter
-  sees a second status for the same message.
+  ones nobody awaits, and a ``reception_status_duplicate`` event for a second status for the
+  same message. The harness counts them itself: since 0.12.0 s2-python's awaiter silently
+  drops a status nobody expects, so it no longer reports a duplicate.
 """
 
 import asyncio
@@ -78,18 +79,20 @@ def instrument(connection: S2AsyncConnection) -> None:
 
     awaiter = connection._reception_status_awaiter  # pylint: disable=protected-access
     original_receive = awaiter.receive_reception_status
+    answered = set()
 
-    async def logged_receive(status: ReceptionStatus) -> None:
+    # Not a coroutine: since 0.12.0 s2-python calls it without awaiting it.
+    def logged_receive(status: ReceptionStatus) -> None:
         emit(
             "reception_status_received",
             subject_message_id=str(status.subject_message_id),
             status=status.status.value,
             diagnostic_label=status.diagnostic_label,
         )
-        try:
-            await original_receive(status)
-        except RuntimeError as error:
-            emit("reception_status_duplicate", subject_message_id=str(status.subject_message_id), error=str(error))
+        if status.subject_message_id in answered:
+            emit("reception_status_duplicate", subject_message_id=str(status.subject_message_id))
+        answered.add(status.subject_message_id)
+        original_receive(status)
 
     awaiter.receive_reception_status = logged_receive  # type: ignore[method-assign]
 

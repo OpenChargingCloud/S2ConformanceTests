@@ -28,3 +28,6 @@
 [submodule "libs/resflex-open-s2-hems-connector"]
 	path = libs/resflex-open-s2-hems-connector
 	url = https://github.com/ElaadNL/resflex-open-s2-hems-connector.git
+[submodule "libs/MetrologicalCBOR.NET"]
+	path = libs/MetrologicalCBOR.NET
+	url = https://github.com/Vanaheimr/MetrologicalCBOR.NET.git

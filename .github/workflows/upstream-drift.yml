@@ -2,7 +2,7 @@ name: Upstream drift
 
 # The third workflow, and the only one that does not test what this repository says it
 # tests. ci.yml and nightly.yml both build against the submodule PINS: whatever SHA
-# libs/WWCP_S2, libs/Hermod, libs/Styx, the reference implementations (s2-python, s2-rust,
+# libs/WWCP_S2, libs/Hermod, libs/Styx, libs/MetrologicalCBOR.NET, the reference implementations (s2-python, s2-rust,
 # s2auth, resflex) and the normative material (s2-json, s2-connect, s2-documentation) are frozen at.
 # That is the right thing for a gate — it is reproducible, and a red run is unambiguously
 # about code somebody here wrote.
@@ -97,7 +97,7 @@ jobs:
       # The point of the whole workflow. Two things worth knowing about this step:
       #
       #  * The default branch is read from the remote (git ls-remote --symref), not
-      #    hardcoded to "master". These three do use master today — the reference
+      #    hardcoded to "master". These four do use master today — the reference
       #    implementations in the job below do NOT, they use "main" — and a repository that renames its
       #    default branch should make this workflow follow, not fail.
       #  * Only the .NET submodules move here. The reference implementations and the
@@ -115,7 +115,7 @@ jobs:
             echo "|---|---|---|---|"
           } >> "$GITHUB_STEP_SUMMARY"
 
-          for module in Styx Hermod WWCP_S2; do
+          for module in MetrologicalCBOR.NET Styx Hermod WWCP_S2; do
           (
             cd "libs/$module"
             pinned=$(git rev-parse --short HEAD)
@@ -229,7 +229,7 @@ jobs:
       # Only the reference implementations move here — the .NET side stays pinned on
       # purpose, so that a red run in this job means "s2-python, s2-rust, s2auth or resflex
       # changed" and nothing else. Note what the pins are: s2-python and s2auth sit on release
-      # tags (v0.11.2, v0.1.2), s2-rust and resflex-open-s2-hems-connector on a commit of main
+      # tags (v0.12.0, v0.1.2), s2-rust and resflex-open-s2-hems-connector on a commit of main
       # (the latter has no release yet), and all four default branches are "main" — read from
       # the remote rather than hardcoded, as in the job above.
       - name: Move the reference implementations to their upstream default branch
