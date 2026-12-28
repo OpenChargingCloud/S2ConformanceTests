@@ -1,0 +1,16 @@
+# Only the GitHub Actions. The other dependencies are moved elsewhere, on purpose:
+#
+#  * The submodules: upstream-drift.yml tests their newest state every night, and a pin is bumped
+#    together with what that takes here.
+#  * NuGet: S2InteropTests references the test project of libs/WWCP_S2, and both have to agree on
+#    their packages. They are updated together, WWCP_S2 first.
+#  * Cargo: the lock file of tools/s2-rust-harness follows the crates in libs/s2-rust.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]

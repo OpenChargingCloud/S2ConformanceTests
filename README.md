@@ -162,10 +162,14 @@ reproducing or a schema that moved, is reported the night it lands rather than a
 pin bump. All three upload the `.trx` results, which keep the skip reasons and the known-issue
 warnings the console log does not show.
 
+## Security
+
+How to report a vulnerability, in this suite, in WWCP S2 or in one of the implementations it is
+tested against, is described in [SECURITY.md](SECURITY.md).
+
 ## License
 
-GNU Affero General Public License 3.0 or later, see
-[WWCP_S2](https://github.com/OpenChargingCloud/WWCP_S2/blob/master/LICENSE). s2-python,
+GNU Affero General Public License 3.0 or later, see [LICENSE](LICENSE). s2-python,
 s2-rust, s2auth, s2-json, s2-connect and s2-documentation are Apache-2.0 licensed by the
 FlexiblePower Alliance Network, resflex-open-s2-hems-connector is Apache-2.0 licensed by
 ElaadNL; see the submodules for their licenses.

@@ -8,7 +8,7 @@ issues" kind is marked in its test with `Interop.KnownIssue(...)`: the test ends
 (the test adapter shows it as skipped) while the issue exists and fails once the upstream
 behaviour changes, so that the marker gets removed and the fix recorded here.
 
-State on 2026-12-28: WWCP S2 `469e0c4` (.NET 11), Hermod `48b0e6c`, Styx `60fc221`, s2-python
+State on 2026-12-28: WWCP S2 `0ad57c9` (.NET 11), Hermod `48b0e6c`, Styx `60fc221`, s2-python
 v0.12.0 (`9848e38`), s2-rust `afedaa4` (2026-09, after 0.3.0), s2auth v0.1.2 (`d6cb440`),
 resflex-open-s2-hems-connector `c12c857` (the initial public release), s2-json `02772ed`
 (v1.0.0 plus the ControlType description erratum of s2-json#32), s2-connect v1.0

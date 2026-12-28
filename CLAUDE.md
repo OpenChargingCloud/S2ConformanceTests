@@ -17,7 +17,7 @@ does not have to.
   pinned by an `Interop.KnownIssue(description, stillPresent, detail)` marker in its test:
   a warning while the issue exists, a failure the moment upstream stops reproducing it, so
   that the marker gets removed and the fix recorded there.
-- **The stack under test:** `libs/WWCP_S2/` — its own README, PLAN.md and `docs/` document
+- **The stack under test:** `libs/WWCP_S2/` — its own README, PLAN.md and CONVENTIONS.md document
   the protocol and the design. It references Styx and Hermod as sibling directories, hence
   `libs/Styx` and `libs/Hermod`; Styx in turn references `libs/MetrologicalCBOR.NET`.
 - **The drivers:** `tools/s2-python-harness/*.py`, `tools/s2auth-harness/*.py`,
