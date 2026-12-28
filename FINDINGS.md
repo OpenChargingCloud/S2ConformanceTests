@@ -8,9 +8,9 @@ issues" kind is marked in its test with `Interop.KnownIssue(...)`: the test ends
 (the test adapter shows it as skipped) while the issue exists and fails once the upstream
 behaviour changes, so that the marker gets removed and the fix recorded here.
 
-State on 2026-12-28: WWCP S2 `0ad57c9` (.NET 11), Hermod `48b0e6c`, Styx `60fc221`, s2-python
-v0.12.0 (`9848e38`), s2-rust `afedaa4` (2026-09, after 0.3.0), s2auth v0.1.2 (`d6cb440`),
-resflex-open-s2-hems-connector `c12c857` (the initial public release), s2-json `02772ed`
+State on 2026-12-28: WWCP S2 `55ada30` (.NET 11), Hermod `9ac6a4c`, Styx `912fe0b`, s2-python
+v0.12.0 (`9848e38`), s2-rust `afedaa4` (2026-09, after 0.3.0), s2auth `29424c8` (after v0.1.2),
+resflex-open-s2-hems-connector `0c9fc41` (v1.0.0 plus a new SECURITY.md), s2-json `02772ed`
 (v1.0.0 plus the ControlType description erratum of s2-json#32), s2-connect v1.0
 (`d434762`), s2-documentation `c5d17e4`. 135 tests: 110 passed, 25 known issues, 0 failed —
 on Windows 11 with the S2 Connect drivers of s2-rust inside WSL. Every s2-python finding
@@ -179,7 +179,7 @@ a FastAPI reference server; no S2 communication server). Tested through the driv
 the WWCP S2 clients against its reference server. A1 to A4 were found in 0.1.0; 0.1.1
 (`a733abf`, "Client sd") fixed A3, half of A4, and brought A5. 0.1.2 (`d6cb440`) treats the
 `pairingAttemptId` as an opaque string and advertises `_s2connect._tcp` for DNS-SD; A1, A2, A4
-and A5 are unchanged.
+and A5 are unchanged, also in `29424c8`, which adds QR codes for pairing.
 
 ### Known issues
 

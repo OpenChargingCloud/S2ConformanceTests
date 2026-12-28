@@ -2,8 +2,8 @@ name: Upstream drift
 
 # The third workflow, and the only one that does not test what this repository says it
 # tests. ci.yml and nightly.yml both build against the submodule PINS: whatever SHA
-# libs/WWCP_S2, libs/Hermod, libs/Styx, libs/MetrologicalCBOR.NET, the reference implementations (s2-python, s2-rust,
-# s2auth, resflex) and the normative material (s2-json, s2-connect, s2-documentation) are frozen at.
+# libs/WWCP_S2, libs/Hermod, libs/Styx, libs/MetrologicalCBOR.NET, libs/TOTP.NET, the reference
+# implementations (s2-python, s2-rust, s2auth, resflex) and the normative material (s2-json, s2-connect, s2-documentation) are frozen at.
 # That is the right thing for a gate — it is reproducible, and a red run is unambiguously
 # about code somebody here wrote.
 #
@@ -97,7 +97,7 @@ jobs:
       # The point of the whole workflow. Two things worth knowing about this step:
       #
       #  * The default branch is read from the remote (git ls-remote --symref), not
-      #    hardcoded to "master". These four do use master today — the reference
+      #    hardcoded to "master". These five do use master today — the reference
       #    implementations in the job below do NOT, they use "main" — and a repository that renames its
       #    default branch should make this workflow follow, not fail.
       #  * Only the .NET submodules move here. The reference implementations and the
@@ -115,7 +115,7 @@ jobs:
             echo "|---|---|---|---|"
           } >> "$GITHUB_STEP_SUMMARY"
 
-          for module in MetrologicalCBOR.NET Styx Hermod WWCP_S2; do
+          for module in MetrologicalCBOR.NET TOTP.NET Styx Hermod WWCP_S2; do
           (
             cd "libs/$module"
             pinned=$(git rev-parse --short HEAD)
