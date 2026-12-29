@@ -306,8 +306,9 @@ namespace cloud.charging.open.protocols.S2.InteropTests.S2Auth
 
             Assert.That(result.IsSuccess, Is.True, () => $"{result}{Environment.NewLine}{server.Diagnostics}");
 
-            var requested = server.Events.FirstOrDefault(e => e.Value<String>("event") == "pairing_requested");
+            // The trail first: it waits for the last line of the driver, the client may be done before.
             var trail     = await ServerTrailAsync(server, "/finalizePairing");
+            var requested = server.Events.FirstOrDefault(e => e.Value<String>("event") == "pairing_requested");
 
             Assert.Multiple(() => {
                 Assert.That(requested?.Value<String>("client_node_id"),          Is.EqualTo(node.Id.ToString()),                     "the s2auth server saw the WWCP S2 node");
