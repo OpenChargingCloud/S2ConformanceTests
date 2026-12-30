@@ -17,8 +17,6 @@
 
 #region Usings
 
-using System.Net.Sockets;
-
 using org.GraphDefined.Vanaheimr.Hermod;
 
 #endregion
@@ -138,16 +136,11 @@ namespace cloud.charging.open.protocols.S2.InteropTests.Harness
         #region FreePort()
 
         /// <summary>
-        /// A free TCP port on loopback.
+        /// A free TCP port that nobody else is handed while this test run lasts
+        /// (<see cref="Tests.TestPorts"/>), for a server of the test or of a driver.
         /// </summary>
         public static IPPort FreePort()
-        {
-            var listener = new TcpListener(System.Net.IPAddress.Loopback, 0);
-            listener.Start();
-            var port = ((System.Net.IPEndPoint) listener.LocalEndpoint).Port;
-            listener.Stop();
-            return IPPort.Parse((UInt16) port);
-        }
+            => Tests.TestPorts.FreePort();
 
         #endregion
 
