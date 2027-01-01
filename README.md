@@ -83,7 +83,7 @@ value is accepted by the WWCP S2 type of that name.
 
 [FINDINGS.md](FINDINGS.md) lists what the tests found in s2-python 0.10.0 to 0.12.0, s2-rust, s2auth
 0.1.0 to 0.1.2, the ElaadNL CEM library, the S2 documentation and Hermod, with the test that reproduces each finding, the place
-upstream and the consequence for WWCP S2. State on 2026-12-31: 135 tests, 110 passed,
+upstream and the consequence for WWCP S2. State on 2027-01-01: 135 tests, 110 passed,
 25 known issues, 0 failed. Known issues are pinned in their tests with
 `Interop.KnownIssue(...)`: they end with a warning while the issue exists and fail once the
 upstream behaviour changes, so that the marker gets removed and the fix recorded.
